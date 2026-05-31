@@ -1,0 +1,22 @@
+<!--category.wxml-->
+<view class="page">
+  <text class="title">精选分类</text>
+  <view class="category-grid">
+    <view class="category-item">
+      <view class="icon-placeholder"></view>
+      <text class="label">服装</text>
+    </view>
+    <view class="category-item">
+      <view class="icon-placeholder"></view>
+      <text class="label">家居</text>
+    </view>
+    <view class="category-item">
+      <view class="icon-placeholder"></view>
+      <text class="label">文房</text>
+    </view>
+    <view class="category-item">
+      <view class="icon-placeholder"></view>
+      <text class="label">茶道</text>
+    </view>
+  </view>
+</view>
