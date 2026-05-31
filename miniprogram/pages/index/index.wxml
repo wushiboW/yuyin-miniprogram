@@ -1,0 +1,67 @@
+<!--index.wxml-->
+<view class="page">
+
+  <!--状态栏 (44px 黑色背景)-->
+  <view class="status-bar"></view>
+
+  <!--导航栏 (44px 黑色背景 + 标题 + 搜索图标)-->
+  <view class="nav-bar">
+    <view class="nav-left">
+      <view class="menu-icon"></view>
+    </view>
+    <text class="nav-title">屿音</text>
+    <view class="nav-right">
+      <view class="search-icon"></view>
+    </view>
+  </view>
+
+  <!--主内容区域 (可滚动)-->
+  <scroll-view class="content" scroll-y type="list">
+
+    <!--搜索框 (圆角16px, 白色背景, 边框)-->
+    <view class="search-bar">
+      <view class="search-placeholder">
+        <view class="search-icon-inner"></view>
+        <text class="search-hint">搜索商品</text>
+      </view>
+    </view>
+
+    <!--Banner轮播区域 (高度140px)-->
+    <view class="banner">
+      <swiper class="banner-swiper" indicator-dots="{{true}}" autoplay="{{true}}" interval="{{4000}}" circular="{{true}}" indicator-color="rgba(250,250,249,0.3)" indicator-active-color="#C9A962">
+        <swiper-item wx:for="{{bannerList}}" wx:key="id">
+          <image class="banner-image" src="{{item.image}}" mode="aspectFill"/>
+        </swiper-item>
+      </swiper>
+    </view>
+
+    <!--分类导航 (4个分类: 服装/家居/文房/茶道)-->
+    <view class="category-nav">
+      <view class="category-item" wx:for="{{categories}}" wx:key="id" bindtap="onCategoryTap" data-index="{{index}}">
+        <view class="category-icon"></view>
+        <text class="category-name">{{item.name}}</text>
+      </view>
+    </view>
+
+    <!--商品列表 (2列网格, 3排共6个商品)-->
+    <view class="product-list">
+      <view class="product-row" wx:for="{{products}}" wx:for-item="row" wx:key="rowIndex">
+        <view class="product-card" wx:for="{{row}}" wx:for-item="product" wx:key="id" bindtap="onProductTap" data-id="{{product.id}}">
+          <view class="product-image-placeholder">
+            <image wx:if="{{product.image}}" src="{{product.image}}" mode="aspectFill" class="product-image"/>
+            <view wx:else class="product-image-placeholder-bg"></view>
+          </view>
+          <view class="product-info">
+            <text class="product-name">{{product.name}}</text>
+            <text class="product-price">¥{{product.price}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!--底部安全区 (避免内容被TabBar遮挡)-->
+    <view class="safe-area-bottom"></view>
+
+  </scroll-view>
+
+</view>
