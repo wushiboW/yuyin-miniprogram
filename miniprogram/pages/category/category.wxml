@@ -1,22 +1,45 @@
 <!--category.wxml-->
 <view class="page">
-  <text class="title">精选分类</text>
-  <view class="category-grid">
-    <view class="category-item">
-      <view class="icon-placeholder"></view>
-      <text class="label">服装</text>
+
+  <!--状态栏 (44px 黑色背景)-->
+  <view class="status-bar"></view>
+
+  <!--导航栏 (44px 黑色背景 + 标题 + 搜索图标)-->
+  <view class="nav-bar">
+    <view class="nav-left">
+      <view class="menu-icon"></view>
     </view>
-    <view class="category-item">
-      <view class="icon-placeholder"></view>
-      <text class="label">家居</text>
-    </view>
-    <view class="category-item">
-      <view class="icon-placeholder"></view>
-      <text class="label">文房</text>
-    </view>
-    <view class="category-item">
-      <view class="icon-placeholder"></view>
-      <text class="label">茶道</text>
+    <text class="nav-title">分类</text>
+    <view class="nav-right">
+      <view class="search-icon"></view>
     </view>
   </view>
+
+  <!--主内容区域 (可滚动)-->
+  <scroll-view class="content" scroll-y type="list">
+
+    <!--分类列表-->
+    <view class="category-list">
+      <view class="category-section" wx:for="{{categories}}" wx:key="id">
+        <view class="category-header">
+          <text class="category-title">{{item.name}}</text>
+          <view class="category-arrow"></view>
+        </view>
+        <view class="category-items">
+          <view class="category-item" wx:for="{{item.subcategories}}" wx:for-item="sub" wx:key="id" bindtap="onSubCategoryTap" data-id="{{sub.id}}">
+            <view class="item-icon">
+              <image wx:if="{{sub.image}}" src="{{sub.image}}" mode="aspectFill" class="item-image"/>
+              <view wx:else class="item-icon-placeholder"></view>
+            </view>
+            <text class="item-name">{{sub.name}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!--底部安全区-->
+    <view class="safe-area-bottom"></view>
+
+  </scroll-view>
+
 </view>

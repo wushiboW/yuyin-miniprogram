@@ -1,22 +1,80 @@
 <!--cart.wxml-->
 <view class="page">
-  <text class="title">购物车</text>
-  <view class="category-grid">
-    <view class="category-item">
-      <view class="icon-placeholder"></view>
-      <text class="label">服装</text>
+
+  <!--状态栏 (44px 黑色背景)-->
+  <view class="status-bar"></view>
+
+  <!--导航栏 (44px 黑色背景 + 标题 + 编辑图标)-->
+  <view class="nav-bar">
+    <view class="nav-left">
+      <view class="menu-icon"></view>
     </view>
-    <view class="category-item">
-      <view class="icon-placeholder"></view>
-      <text class="label">家居</text>
-    </view>
-    <view class="category-item">
-      <view class="icon-placeholder"></view>
-      <text class="label">文房</text>
-    </view>
-    <view class="category-item">
-      <view class="icon-placeholder"></view>
-      <text class="label">茶道</text>
+    <text class="nav-title">购物车</text>
+    <view class="nav-right">
+      <view class="edit-icon" bindtap="onEditTap">{{isEdit ? '完成' : '编辑'}}</view>
     </view>
   </view>
+
+  <!--主内容区域 (可滚动)-->
+  <scroll-view class="content" scroll-y type="list">
+
+    <!--空购物车状态-->
+    <view class="empty-cart" wx:if="{{cartItems.length === 0}}">
+      <view class="empty-icon">
+        <view class="cart-icon-large"></view>
+      </view>
+      <text class="empty-text">购物车是空的</text>
+      <text class="empty-hint">快去挑选心仪的商品吧</text>
+      <view class="go-shopping-btn" bindtap="onGoShopping">去逛逛</view>
+    </view>
+
+    <!--购物车列表-->
+    <view class="cart-list" wx:else>
+      <view class="cart-item" wx:for="{{cartItems}}" wx:key="id">
+        <view class="item-checkbox" bindtap="onSelectItem" data-id="{{item.id}}">
+          <view class="checkbox {{item.selected ? 'checked' : ''}}"></view>
+        </view>
+        <view class="item-image">
+          <image wx:if="{{item.image}}" src="{{item.image}}" mode="aspectFill" class="product-image"/>
+          <view wx:else class="image-placeholder"></view>
+        </view>
+        <view class="item-info">
+          <text class="item-name">{{item.name}}</text>
+          <text class="item-spec">{{item.spec}}</text>
+          <view class="item-bottom">
+            <text class="item-price">¥{{item.price}}</text>
+            <view class="item-count">
+              <view class="count-btn minus" bindtap="onMinus" data-id="{{item.id}}">-</view>
+              <text class="count-num">{{item.count}}</text>
+              <view class="count-btn plus" bindtap="onPlus" data-id="{{item.id}}">+</view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!--底部安全区-->
+    <view class="safe-area-bottom"></view>
+
+  </scroll-view>
+
+  <!--底部操作栏 (固定在底部)-->
+  <view class="action-bar" wx:if="{{cartItems.length > 0}}">
+    <view class="action-left">
+      <view class="select-all" bindtap="onSelectAll">
+        <view class="checkbox {{isAllSelected ? 'checked' : ''}}"></view>
+        <text class="select-all-text">全选</text>
+      </view>
+    </view>
+    <view class="action-right">
+      <view class="total-info">
+        <text class="total-label">合计:</text>
+        <text class="total-price">¥{{totalPrice}}</text>
+      </view>
+      <view class="checkout-btn {{isEdit ? 'delete' : ''}}" bindtap="onCheckout">
+        {{isEdit ? '删除' : '结算'}}
+      </view>
+    </view>
+  </view>
+
 </view>

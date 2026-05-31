@@ -1,0 +1,80 @@
+<!--product.wxml-->
+<view class="page">
+
+  <!--状态栏 (44px 黑色背景)-->
+  <view class="status-bar"></view>
+
+  <!--导航栏 (44px 黑色背景 + 返回 + 标题 + 分享)-->
+  <view class="nav-bar">
+    <view class="nav-left">
+      <view class="back-icon" bindtap="onBack"></view>
+    </view>
+    <text class="nav-title">商品详情</text>
+    <view class="nav-right">
+      <view class="share-icon"></view>
+    </view>
+  </view>
+
+  <!--主内容区域 (可滚动)-->
+  <scroll-view class="content" scroll-y type="list">
+
+    <!--商品图片区域 (高度300px)-->
+    <view class="product-image-section">
+      <swiper class="product-swiper" indicator-dots="{{true}}" circular="{{true}}" indicator-color="rgba(250,250,249,0.3)" indicator-active-color="#C9A962">
+        <swiper-item wx:for="{{productImages}}" wx:key="index">
+          <image class="product-image" src="{{item}}" mode="aspectFill"/>
+        </swiper-item>
+      </swiper>
+    </view>
+
+    <!--商品信息区域-->
+    <view class="product-info-section">
+      <text class="product-name">{{product.name}}</text>
+      <view class="product-price-row">
+        <text class="product-price">¥{{product.price}}</text>
+        <text class="product-stock">库存 {{product.stock}} 件</text>
+      </view>
+    </view>
+
+    <!--商品描述区域-->
+    <view class="product-desc-section">
+      <text class="section-title">商品详情</text>
+      <view class="product-desc-content">
+        <text class="product-desc">{{product.description}}</text>
+      </view>
+    </view>
+
+    <!--规格选择区域 (预留)-->
+    <view class="spec-section">
+      <text class="section-title">选择规格</text>
+      <view class="spec-list">
+        <view class="spec-item" wx:for="{{product.specs}}" wx:key="index">
+          <text class="spec-name">{{item.name}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!--底部安全区 (避免内容被TabBar遮挡)-->
+    <view class="safe-area-bottom"></view>
+
+  </scroll-view>
+
+  <!--底部操作栏 (固定在底部)-->
+  <view class="action-bar">
+    <view class="action-left">
+      <view class="action-icon-item" bindtap="onCollect">
+        <view class="collect-icon"></view>
+        <text class="action-text">收藏</text>
+      </view>
+      <view class="action-icon-item" bindtap="onCart">
+        <view class="cart-icon"></view>
+        <text class="action-text">购物车</text>
+      </view>
+    </view>
+    <view class="action-right">
+      <view class="add-cart-btn" bindtap="onAddCart">加入购物车</view>
+      <view class="buy-now-btn" bindtap="onBuyNow">立即购买</view>
+    </view>
+  </view>
+
+</view>

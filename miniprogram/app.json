@@ -1,9 +1,10 @@
 {
   "pages": [
+    "pages/index/index",
     "pages/category/category",
     "pages/cart/cart",
     "pages/user/user",
-    "pages/index/index",
+    "pages/product/index",
     "pages/cases/cases",
     "pages/logs/logs",
     "pages/contact/contact"

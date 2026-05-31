@@ -1,0 +1,40 @@
+/**屿音品牌设计系统变量*/
+page {
+  /*品牌色系*/
+  --color-brand-dark: #1A1918;
+  --color-brand-gold: #C9A962;
+  --color-brand-cream: #FAFAF9;
+  --color-brand-warm-gray: #F5F4F0;
+  --color-brand-text-secondary: #8B7355;
+  --color-brand-border: #E5E7EB;
+
+  /*字体*/
+  --font-serif: 'Noto Serif SC', serif;
+  --font-sans: 'Noto Sans SC', sans-serif;
+
+  /*间距（8pt网格）*/
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 12px;
+  --spacing-lg: 16px;
+  --spacing-xl: 24px;
+  --spacing-2xl: 32px;
+
+  /*圆角*/
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+
+  /*状态栏高度*/
+  --status-bar-height: 44px;
+  --nav-bar-height: 44px;
+  --tab-bar-height: 56px;
+}
+
+page {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-brand-cream);
+  font-family: var(--font-sans);
+}

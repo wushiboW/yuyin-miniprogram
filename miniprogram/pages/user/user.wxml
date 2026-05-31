@@ -1,22 +1,70 @@
 <!--user.wxml-->
 <view class="page">
-  <text class="title">我的</text>
-  <view class="category-grid">
-    <view class="category-item">
-      <view class="icon-placeholder"></view>
-      <text class="label">服装</text>
+
+  <!--状态栏 (44px 黑色背景)-->
+  <view class="status-bar"></view>
+
+  <!--导航栏 (44px 黑色背景 + 标题 + 设置图标)-->
+  <view class="nav-bar">
+    <view class="nav-left">
+      <view class="menu-icon"></view>
     </view>
-    <view class="category-item">
-      <view class="icon-placeholder"></view>
-      <text class="label">家居</text>
-    </view>
-    <view class="category-item">
-      <view class="icon-placeholder"></view>
-      <text class="label">文房</text>
-    </view>
-    <view class="category-item">
-      <view class="icon-placeholder"></view>
-      <text class="label">茶道</text>
+    <text class="nav-title">我的</text>
+    <view class="nav-right">
+      <view class="settings-icon"></view>
     </view>
   </view>
+
+  <!--主内容区域 (可滚动)-->
+  <scroll-view class="content" scroll-y type="list">
+
+    <!--用户信息卡片-->
+    <view class="user-card">
+      <view class="user-avatar">
+        <image wx:if="{{userInfo.avatar}}" src="{{userInfo.avatar}}" class="avatar-image"/>
+        <view wx:else class="avatar-placeholder">
+          <text class="avatar-text">{{userInfo.nickname ? userInfo.nickname[0] : '游'}}</text>
+        </view>
+      </view>
+      <view class="user-info">
+        <text class="user-name">{{userInfo.nickname || '游客用户'}}</text>
+        <text class="user-level">{{userInfo.level || '普通会员'}}</text>
+      </view>
+    </view>
+
+    <!--订单入口-->
+    <view class="order-section">
+      <view class="section-header">
+        <text class="section-title">我的订单</text>
+        <view class="see-all" bindtap="onSeeAllOrders">
+          <text class="see-all-text">查看全部</text>
+          <view class="arrow-icon"></view>
+        </view>
+      </view>
+      <view class="order-tabs">
+        <view class="order-tab" wx:for="{{orderTabs}}" wx:key="type" bindtap="onOrderTabTap" data-type="{{item.type}}">
+          <view class="tab-icon">
+            <view class="tab-icon-inner"></view>
+          </view>
+          <text class="tab-text">{{item.name}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!--功能列表-->
+    <view class="func-section">
+      <view class="func-item" wx:for="{{funcList}}" wx:key="id" bindtap="onFuncTap" data-id="{{item.id}}">
+        <view class="func-left">
+          <view class="func-icon {{item.icon}}"></view>
+          <text class="func-name">{{item.name}}</text>
+        </view>
+        <view class="func-arrow"></view>
+      </view>
+    </view>
+
+    <!--底部安全区-->
+    <view class="safe-area-bottom"></view>
+
+  </scroll-view>
+
 </view>
