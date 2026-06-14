@@ -12,7 +12,8 @@
   "window": {
     "navigationBarTextStyle": "white",
     "navigationBarTitleText": "屿音",
-    "navigationBarBackgroundColor": "#1A1918"
+    "navigationBarBackgroundColor": "#1A1918",
+    "navigationStyle": "custom"
   },
   "tabBar": {
     "color": "#8B7355",

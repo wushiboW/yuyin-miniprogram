@@ -30,7 +30,8 @@
     <view class="banner">
       <swiper class="banner-swiper" indicator-dots="{{true}}" autoplay="{{true}}" interval="{{4000}}" circular="{{true}}" indicator-color="rgba(250,250,249,0.3)" indicator-active-color="#C9A962">
         <swiper-item wx:for="{{bannerList}}" wx:key="id">
-          <image class="banner-image" src="{{item.image}}" mode="aspectFill"/>
+          <video wx:if="{{item.video}}" src="{{item.video}}" class="banner-video" autoplay="{{true}}" loop="{{true}}" muted="{{true}}" show-center-play-btn="{{false}}" controls="{{false}}"></video>
+          <image wx:else class="banner-image" src="{{item.image}}" mode="aspectFill"/>
         </swiper-item>
       </swiper>
     </view>
@@ -38,7 +39,7 @@
     <!--分类导航 (4个分类: 服装/家居/文房/茶道)-->
     <view class="category-nav">
       <view class="category-item" wx:for="{{categories}}" wx:key="id" bindtap="onCategoryTap" data-index="{{index}}">
-        <view class="category-icon"></view>
+        <view class="category-icon {{item.iconClass}}"></view>
         <text class="category-name">{{item.name}}</text>
       </view>
     </view>

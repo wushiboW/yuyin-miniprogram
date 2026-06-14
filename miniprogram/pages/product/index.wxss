@@ -43,13 +43,12 @@
   text-align: center;
 }
 
-/* 返回图标 */
-.back-icon {
-  width: 20px;
-  height: 20px;
-  border-left: 2px solid var(--color-brand-cream);
-  border-bottom: 2px solid var(--color-brand-cream);
-  transform: rotate(45deg);
+/* 返回按钮 */
+.back-btn {
+  font-size: 24px;
+  color: var(--color-brand-cream);
+  padding: 8px;
+  line-height: 1;
 }
 
 /* 分享图标 */

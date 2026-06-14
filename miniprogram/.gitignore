@@ -1,0 +1,19 @@
+# OMC (Oh My Claude) - local session state
+.omc/
+
+# Claude Code local config + auto-handoff logs
+.claude/
+
+# WeChat DevTools local cache
+.project.config.json.tmp
+miniprogram_npm/
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db

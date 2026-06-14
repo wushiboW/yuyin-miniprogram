@@ -9,7 +9,7 @@
     <view class="nav-left">
       <view class="menu-icon"></view>
     </view>
-    <text class="nav-title">分类</text>
+    <text class="nav-title">发现</text>
     <view class="nav-right">
       <view class="search-icon"></view>
     </view>
@@ -18,20 +18,48 @@
   <!--主内容区域 (可滚动)-->
   <scroll-view class="content" scroll-y type="list">
 
-    <!--分类列表-->
-    <view class="category-list">
-      <view class="category-section" wx:for="{{categories}}" wx:key="id">
-        <view class="category-header">
-          <text class="category-title">{{item.name}}</text>
-          <view class="category-arrow"></view>
+    <!--品牌营销活动区-->
+    <view class="section">
+      <view class="section-header">
+        <text class="section-title">品牌活动</text>
+        <view class="more-btn">
+          <text class="more-text">查看更多</text>
+          <view class="arrow-icon"></view>
         </view>
-        <view class="category-items">
-          <view class="category-item" wx:for="{{item.subcategories}}" wx:for-item="sub" wx:key="id" bindtap="onSubCategoryTap" data-id="{{sub.id}}">
-            <view class="item-icon">
-              <image wx:if="{{sub.image}}" src="{{sub.image}}" mode="aspectFill" class="item-image"/>
-              <view wx:else class="item-icon-placeholder"></view>
+      </view>
+      <view class="activity-list">
+        <view class="activity-card" wx:for="{{activities}}" wx:key="id" bindtap="onActivityTap" data-id="{{item.id}}">
+          <image class="activity-image" src="{{item.image}}" mode="aspectFill"/>
+          <view class="activity-tag">{{item.tag}}</view>
+          <view class="activity-info">
+            <text class="activity-title">{{item.title}}</text>
+            <text class="activity-subtitle">{{item.subtitle}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!--社区交流中心-->
+    <view class="section">
+      <view class="section-header">
+        <text class="section-title">社区交流</text>
+        <view class="more-btn">
+          <text class="more-text">全部帖子</text>
+          <view class="arrow-icon"></view>
+        </view>
+      </view>
+      <view class="post-list">
+        <view class="post-card" wx:for="{{communityPosts}}" wx:key="id" bindtap="onPostTap" data-id="{{item.id}}">
+          <image class="post-image" src="{{item.image}}" mode="aspectFill"/>
+          <view class="post-info">
+            <text class="post-title">{{item.title}}</text>
+            <view class="post-meta">
+              <view class="post-avatar">
+                <text class="avatar-text">{{item.firstChar}}</text>
+              </view>
+              <text class="post-author">{{item.author}}</text>
+              <text class="post-likes">♥ {{item.likes}}</text>
             </view>
-            <text class="item-name">{{sub.name}}</text>
           </view>
         </view>
       </view>

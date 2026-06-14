@@ -7,7 +7,7 @@
   <!--导航栏 (44px 黑色背景 + 返回 + 标题 + 分享)-->
   <view class="nav-bar">
     <view class="nav-left">
-      <view class="back-icon" bindtap="onBack"></view>
+      <text class="back-btn" bindtap="onBack">←</text>
     </view>
     <text class="nav-title">商品详情</text>
     <view class="nav-right">

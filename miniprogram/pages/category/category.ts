@@ -1,57 +1,73 @@
 // category.ts
 Component({
   data: {
-    categories: [
+    activities: [
       {
         id: 1,
-        name: '服装',
-        subcategories: [
-          { id: 101, name: '衬衫', image: '' },
-          { id: 102, name: '裤装', image: '' },
-          { id: 103, name: '外套', image: '' },
-          { id: 104, name: '裙装', image: '' },
-        ],
+        title: '春季新品上市',
+        subtitle: '禅意美学·自然共生',
+        image: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=800&q=80',
+        tag: '新品',
       },
       {
         id: 2,
-        name: '家居',
-        subcategories: [
-          { id: 201, name: '床品', image: '' },
-          { id: 202, name: '抱枕', image: '' },
-          { id: 203, name: '地毯', image: '' },
-          { id: 204, name: '窗帘', image: '' },
-        ],
-      },
-      {
-        id: 3,
-        name: '文房',
-        subcategories: [
-          { id: 301, name: '纸品', image: '' },
-          { id: 302, name: '笔墨', image: '' },
-          { id: 303, name: '印章', image: '' },
-          { id: 304, name: '书签', image: '' },
-        ],
-      },
-      {
-        id: 4,
-        name: '茶道',
-        subcategories: [
-          { id: 401, name: '茶具', image: '' },
-          { id: 402, name: '茶叶', image: '' },
-          { id: 403, name: '香器', image: '' },
-          { id: 404, name: '茶盘', image: '' },
-        ],
+        title: '茶道生活节',
+        subtitle: '以茶会友·品味东方',
+        image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80',
+        tag: '活动',
       },
     ] as Array<{
       id: number;
-      name: string;
-      subcategories: Array<{ id: number; name: string; image: string }>;
+      title: string;
+      subtitle: string;
+      image: string;
+      tag: string;
+    }>,
+    communityPosts: [
+      {
+        id: 1,
+        title: '屿音用户穿搭分享',
+        author: '草木间',
+        firstChar: '草',
+        avatar: '',
+        likes: 128,
+        image: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=400&q=80',
+      },
+      {
+        id: 2,
+        title: '家居美学心得',
+        author: '木白',
+        firstChar: '木',
+        avatar: '',
+        likes: 96,
+        image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=400&q=80',
+      },
+      {
+        id: 3,
+        title: '茶器收藏记',
+        author: '云初',
+        firstChar: '云',
+        avatar: '',
+        likes: 64,
+        image: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=400&q=80',
+      },
+    ] as Array<{
+      id: number;
+      title: string;
+      author: string;
+      avatar: string;
+      likes: number;
+      image: string;
     }>,
   },
   methods: {
-    onSubCategoryTap(e: { currentTarget: { dataset: { id: number } } }) {
+    onActivityTap(e: { currentTarget: { dataset: { id: number } } }) {
       const { id } = e.currentTarget.dataset;
-      wx.navigateTo({ url: '/pages/product/product?id=' + id });
+      wx.showToast({ title: '活动' + id, icon: 'none' });
+    },
+    onPostTap(e: { currentTarget: { dataset: { id: number } } }) {
+      const { id } = e.currentTarget.dataset;
+      wx.showToast({ title: '帖子' + id, icon: 'none' });
     },
   },
 });
